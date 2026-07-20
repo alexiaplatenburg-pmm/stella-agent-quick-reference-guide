@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Stella Agents — Sales Quick Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --dark-blue:#0A3047;
+    --blue:#0C4061;
+    --teal:#286382;
+    --light-blue:#87BFD9;
+    --orange:#F26417;
+    --bg-white:#F8F8F8;
+    --white:#FFFFFF;
+    --green-ok:#3B7A57;
+    --red-no:#A23B3B;
+    --gold:#B8860B;
+    --font-head:'Rubik','D-DIN Exp',Arial,sans-serif;
+    --font-body:'Montserrat','Causten',Georgia,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:var(--font-body);
+    color:var(--dark-blue);
+    background:var(--bg-white);
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--teal);}
+
+  .app{
+    display:grid;
+    grid-template-columns:264px 1fr;
+    min-height:100vh;
+  }
+
+  .sidebar{
+    background:var(--dark-blue);
+    color:var(--white);
+    padding:28px 20px 20px;
+    position:sticky;
+    top:0;
+    height:100vh;
+    overflow-y:auto;
+    display:flex;
+    flex-direction:column;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:6px;
+  }
+  .brand-mark{
+    width:30px;height:30px;border-radius:7px;
+    background:var(--orange);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-head);font-weight:800;font-size:16px;color:var(--dark-blue);
+    flex-shrink:0;
+  }
+  .brand-name{
+    font-family:var(--font-head);
+    font-weight:700;
+    font-size:18px;
+    letter-spacing:0.5px;
+    text-transform:uppercase;
+  }
+  .brand-sub{
+    font-family:var(--font-body);
+    font-weight:600;
+    font-size:11px;
+    letter-spacing:1.2px;
+    text-transform:uppercase;
+    color:var(--light-blue);
+    margin:0 0 26px 2px;
+  }
+
+  .nav-group-label{
+    font-size:10px;
+    font-weight:600;
+    letter-spacing:1.3px;
+    text-transform:uppercase;
+    color:rgba(255,255,255,0.45);
+    margin:18px 4px 8px;
+  }
+  .navlist{list-style:none;margin:0;padding:0;}
+  .navlist li + li{margin-top:4px;}
+  .nav-btn{
+    width:100%;
+    text-align:left;
+    background:transparent;
+    border:none;
+    border-left:3px solid transparent;
+    color:rgba(255,255,255,0.78);
+    font-family:var(--font-body);
+    font-weight:600;
+    font-size:14.5px;
+    padding:11px 12px 11px 13px;
+    border-radius:0 6px 6px 0;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    transition:background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .nav-btn .tag{
+    font-size:9.5px;
+    font-weight:700;
+    letter-spacing:0.6px;
+    text-transform:uppercase;
+    padding:2px 6px;
+    border-radius:3px;
+    background:rgba(135,191,217,0.18);
+    color:var(--light-blue);
+  }
+  .nav-btn:hover{
+    background:rgba(255,255,255,0.06);
+    color:var(--white);
+  }
+  .nav-btn.active{
+    background:rgba(242,100,23,0.14);
+    border-left-color:var(--orange);
+    color:var(--white);
+  }
+  .nav-btn.active .tag{background:var(--orange);color:var(--white);}
+
+  .sidebar-footer{
+    margin-top:auto;
+    padding-top:18px;
+    border-top:1px solid rgba(255,255,255,0.12);
+    font-size:11px;
+    line-height:1.5;
+    color:rgba(255,255,255,0.45);
+  }
+
+  .main{
+    padding:0;
+    min-width:0;
+  }
+  .panel{display:none;}
+  .panel.active{display:block; animation:fadeIn .28s ease;}
+  @keyframes fadeIn{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
+
+  .hero{
+    background:linear-gradient(120deg, var(--dark-blue) 0%, var(--blue) 62%, var(--teal) 100%);
+    color:var(--white);
+    padding:44px 48px 32px;
+  }
+  .eyebrow{
+    font-family:var(--font-body);
+    font-weight:700;
+    font-size:12px;
+    letter-spacing:1.8px;
+    text-transform:uppercase;
+    color:var(--light-blue);
+    margin:0 0 10px;
+  }
+  .hero h1{
+    font-family:var(--font-head);
+    font-weight:700;
+    font-size:38px;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    margin:0 0 10px;
+    line-height:1.08;
+  }
+  .hero .tagline{
+    font-size:17px;
+    font-weight:500;
+    color:rgba(255,255,255,0.88);
+    max-width:640px;
+    margin:0;
+  }
+  .hero .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;}
+  .chip{
+    font-size:12.5px;
+    font-weight:600;
+    padding:6px 13px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.12);
+    border:1px solid rgba(255,255,255,0.25);
+  }
+  .chip.soon{background:transparent;border-style:dashed;color:rgba(255,255,255,0.6);}
+
+  .resource-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:22px;
+  }
+  .resource-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    background:rgba(255,255,255,0.1);
+    border:1px solid rgba(255,255,255,0.35);
+    color:var(--white);
+    font-size:13px;
+    font-weight:600;
+    padding:9px 15px;
+    border-radius:7px;
+    text-decoration:none;
+    cursor:pointer;
+    transition:background .15s ease, transform .1s ease;
+  }
+  .resource-btn:hover{background:rgba(255,255,255,0.22);}
+  .resource-btn .ic{font-size:15px;}
+
+  .content{padding:36px 48px 60px;}
+  .content .lede{
+    font-size:16px;
+    line-height:1.65;
+    max-width:820px;
+    color:#22303B;
+    margin:0 0 8px;
+  }
+
+  h2.section-h{
+    font-family:var(--font-head);
+    font-weight:700;
+    font-size:13.5px;
+    letter-spacing:1.2px;
+    text-transform:uppercase;
+    color:var(--dark-blue);
+    border-bottom:2px solid #E1E6E9;
+    padding-bottom:9px;
+    margin:38px 0 18px;
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+  }
+  h2.section-h span.accent{color:var(--orange);}
+  .draft-badge{
+    font-size:9.5px;
+    font-weight:700;
+    letter-spacing:0.5px;
+    text-transform:uppercase;
+    color:var(--gold);
+    border:1px solid var(--gold);
+    padding:2px 7px;
+    border-radius:10px;
+    margin-left:4px;
+  }
+
+  .stats{
+    display:grid;
+    grid-auto-flow:column;
+    grid-auto-columns:1fr;
+    gap:14px;
+    margin-top:8px;
+  }
+  .stat-box{
+    background:var(--white);
+    border:1px solid #E1E6E9;
+    border-top:3px solid var(--orange);
+    border-radius:8px;
+    padding:16px 14px;
+    text-align:center;
+  }
+  .stat-box .val{
+    font-family:var(--font-head);
+    font-weight:700;
+    font-size:26px;
+    color:var(--teal);
+    display:block;
+  }
+  .stat-box .lab{
+    font-size:12px;
+    font-weight:600;
+    color:#5A6B75;
+    margin-top:4px;
+  }
+  .stat-note{font-size:12px;color:#7A8A93;font-style:italic;margin-top:8px;}
+
+  ul.pain-list{margin:0;padding:0;list-style:none;display:grid;gap:9px;}
+  ul.pain-list li{
+    display:flex;
+    gap:10px;
+    font-size:14.5px;
+    line-height:1.55;
+    color:#2A3B45;
+  }
+  ul.pain-list li::before{
+    content:"";
+    flex-shrink:0;
+    width:7px;height:7px;
+    border-radius:50%;
+    margin-top:7px;
+    background:var(--orange);
+  }
+
+  .fit-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .fit-card{border-radius:8px;overflow:hidden;border:1px solid #E1E6E9;}
+  .fit-head{
+    padding:11px 16px;
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:0.3px;
+    color:var(--white);
+    display:flex;align-items:center;gap:8px;
+  }
+  .fit-head.ok{background:var(--green-ok);}
+  .fit-head.no{background:var(--red-no);}
+  .fit-body{padding:16px 18px;background:var(--white);}
+  .fit-body.ok-bg{background:#F3F9F5;}
+  .fit-body.no-bg{background:#FBF3F3;}
+  .fit-body ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;}
+  .fit-body li{
+    display:flex;gap:9px;font-size:13.5px;line-height:1.5;color:#2A3B45;
+  }
+  .fit-body li::before{content:"–";flex-shrink:0;color:#8A9AA3;}
+
+  .ps-row{
+    display:grid;
+    grid-template-columns:1fr 28px 1fr;
+    align-items:center;
+    gap:14px;
+    padding:14px 0;
+    border-bottom:1px solid #E9EDEF;
+  }
+  .ps-row:last-child{border-bottom:none;}
+  .ps-pain{font-size:14px;color:#2A3B45;line-height:1.5;}
+  .ps-pain::before{
+    content:"PAIN";
+    display:block;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:1px;
+    color:var(--red-no);
+    margin-bottom:4px;
+  }
+  .ps-sol{font-size:14px;color:#2A3B45;line-height:1.5;}
+  .ps-sol::before{
+    content:"STELLA";
+    display:block;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:1px;
+    color:var(--teal);
+    margin-bottom:4px;
+  }
+  .ps-arrow{
+    color:var(--orange);
+    font-size:18px;
+    text-align:center;
+  }
+
+  table.datatable{width:100%;border-collapse:collapse;margin-top:6px;}
+  table.datatable th{
+    background:var(--dark-blue);color:var(--white);
+    font-size:11.5px;letter-spacing:0.4px;text-transform:uppercase;
+    text-align:left;padding:10px 13px;font-weight:600;
+  }
+  table.datatable td{
+    padding:11px 13px;
+    font-size:13.3px;
+    border-bottom:1px solid #E9EDEF;
+    vertical-align:top;
+    color:#2A3B45;
+    line-height:1.45;
+  }
+  table.datatable tr:nth-child(even) td{background:#F1F4F5;}
+  table.datatable td strong{color:var(--dark-blue);}
+  table.datatable .role-badge{
+    display:inline-block;
+    font-size:9.5px;
+    font-weight:700;
+    letter-spacing:0.4px;
+    text-transform:uppercase;
+    padding:2px 7px;
+    border-radius:9px;
+    margin-top:4px;
+    background:#E6EEF1;
+    color:var(--teal);
+    white-space:nowrap;
+  }
+
+  .alt-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;}
+  .alt-pill{
+    font-size:13px;font-weight:600;color:var(--dark-blue);
+    background:#EAF0F3;border:1px solid #D6E1E6;border-radius:20px;
+    padding:7px 14px;
+  }
+
+  .qual-block{margin-bottom:18px;}
+  .qual-sub{
+    font-size:12.5px;font-weight:700;letter-spacing:0.3px;
+    padding:8px 12px;border-radius:6px 6px 0 0;
+    display:inline-block;
+  }
+  .qual-sub.ok{background:#EAF6EF;color:var(--green-ok);border:1px solid #CFE8DA;border-bottom:none;}
+  .qual-sub.warn{background:#FBF6E8;color:#8A6A1B;border:1px solid #EEE0B0;border-bottom:none;}
+  .qual-block table.datatable{margin-top:0;}
+  .fin-box{
+    background:#F4F8F9;border:1px solid #D6E1E6;border-left:4px solid var(--teal);
+    border-radius:6px;padding:16px 18px;margin-top:8px;
+  }
+  .fin-head{font-weight:700;font-size:14px;color:var(--dark-blue);margin-bottom:8px;}
+
+  .spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px;margin-top:4px;}
+  .spec-item{padding:9px 0;border-bottom:1px solid #E1E9EC;}
+  .spec-label{
+    font-size:10px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;
+    color:var(--teal);margin-bottom:3px;display:block;
+  }
+  .spec-value{font-size:13.5px;color:#22303B;line-height:1.4;}
+  .formula-chip{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+    background:var(--white);border:1px solid #D6E1E6;border-radius:6px;
+    padding:12px 14px;margin-top:12px;font-size:13px;color:var(--dark-blue);font-weight:600;
+  }
+  .formula-chip .op{color:var(--orange);font-weight:800;}
+  .formula-chip code{
+    background:#EAF0F3;padding:2px 8px;border-radius:5px;font-family:var(--font-body);
+    font-weight:700;color:var(--teal);font-size:12.5px;
+  }
+
+  .rule-thumb{
+    display:flex;gap:10px;align-items:flex-start;
+    background:#FFF7EC;border:1px solid #F2D9B0;border-radius:6px;
+    padding:12px 14px;margin:14px 0 0;font-size:13px;color:#6B4A12;line-height:1.5;
+  }
+  .rule-thumb .ic{font-size:16px;flex-shrink:0;}
+
+  .breakeven-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px;}
+  .be-card{border-radius:8px;overflow:hidden;border:1px solid #E1E6E9;background:var(--white);}
+  .be-head{padding:10px 14px;font-weight:700;font-size:12.5px;letter-spacing:0.2px;color:var(--white);display:flex;align-items:center;gap:6px;}
+  .be-head.low{background:var(--red-no);}
+  .be-head.healthy{background:var(--green-ok);}
+  .be-body{padding:14px 16px;}
+  .be-row{display:flex;justify-content:space-between;gap:10px;font-size:12.8px;padding:6px 0;border-bottom:1px solid #F0F2F3;}
+  .be-row .lab{color:#5A6B75;}
+  .be-row .val{font-weight:700;color:var(--dark-blue);white-space:nowrap;}
+  .be-total{
+    background:#F4F8F9;margin-top:8px;padding:8px 10px;border-radius:6px;
+    display:flex;justify-content:space-between;font-weight:800;font-size:13.5px;color:var(--dark-blue);
+  }
+  .be-verdict{margin-top:10px;font-size:12px;font-style:italic;color:#5A6B75;line-height:1.4;}
+
+  .obj{border:1px solid #E1E6E9;border-radius:8px;overflow:hidden;margin-bottom:10px;background:var(--white);}
+  .obj-q{
+    width:100%;
+    text-align:left;
+    background:var(--white);
+    border:none;
+    padding:14px 18px;
+    font-family:var(--font-body);
+    font-weight:600;
+    font-size:14.5px;
+    color:var(--dark-blue);
+    cursor:pointer;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+  }
+  .obj-q:hover{background:#F5F8F9;}
+  .obj-q .plus{
+    font-size:20px;font-weight:400;color:var(--orange);
+    transform:rotate(0deg);
+    transition:transform .2s ease;
+    flex-shrink:0;
+  }
+  .obj.open .obj-q .plus{transform:rotate(45deg);}
+  .obj-a{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .25s ease;
+    background:#F8FAFB;
+  }
+  .obj-a-inner{
+    padding:0 18px 16px;
+    font-size:14px;
+    line-height:1.6;
+    color:#2A3B45;
+    border-top:1px solid #E9EDEF;
+    padding-top:14px;
+  }
+
+  .bc-meta{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:12px;font-size:12.5px;color:#5A6B75;}
+  .bc-meta b{color:var(--dark-blue);}
+  .weakness-row{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px;}
+  .weakness-chip{
+    font-size:11px;font-weight:700;letter-spacing:0.2px;
+    background:#FBF3F3;color:var(--red-no);border:1px solid #EBD3D3;
+    padding:4px 9px;border-radius:12px;
+  }
+  .bc-block{margin-bottom:12px;}
+  .bc-block .bc-label{
+    font-size:10.5px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;
+    color:var(--teal); margin-bottom:4px; display:block;
+  }
+  .bc-block p{margin:0;font-size:13.8px;line-height:1.55;color:#2A3B45;}
+  .killshot{
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:10.5px;font-weight:700;letter-spacing:0.3px;text-transform:uppercase;
+    color:var(--gold);background:#FBF3DD;border:1px solid #EAD9A8;
+    padding:3px 9px;border-radius:10px;margin-bottom:8px;
+  }
+  .attack-box{
+    background:#F8FAFB;border:1px solid #E9EDEF;border-radius:6px;padding:12px 14px;margin-top:10px;
+  }
+  .attack-box .topic{font-weight:700;font-size:13.5px;color:var(--dark-blue);margin-bottom:6px;}
+
+  .pager{
+    display:flex;justify-content:space-between;gap:16px;margin-top:44px;
+  }
+  .pager button{
+    font-family:var(--font-head);
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:0.4px;
+    text-transform:uppercase;
+    background:var(--white);
+    border:1.5px solid var(--dark-blue);
+    color:var(--dark-blue);
+    padding:11px 18px;
+    border-radius:6px;
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  .pager button:hover{background:var(--dark-blue);color:var(--white);}
+  .pager button.next{background:var(--orange);border-color:var(--orange);color:var(--white);}
+  .pager button.next:hover{background:#D9560F;}
+
+  @media (max-width:900px){
+    .app{grid-template-columns:1fr;}
+    .sidebar{
+      position:relative;height:auto;flex-direction:row;
+      overflow-x:auto;padding:16px 14px;align-items:center;gap:16px;
+    }
+    .brand{margin-bottom:0;}
+    .brand-sub, .sidebar-footer, .nav-group-label{display:none;}
+    .navlist{display:flex;gap:6px;}
+    .navlist li + li{margin-top:0;}
+    .nav-btn{border-left:none;border-bottom:3px solid transparent;white-space:nowrap;border-radius:6px 6px 0 0;}
+    .nav-btn.active{border-left-color:transparent;border-bottom-color:var(--orange);}
+    .hero{padding:30px 22px;}
+    .content{padding:26px 22px 50px;}
+    .hero h1{font-size:28px;}
+    .fit-grid{grid-template-columns:1fr;}
+    .ps-row{grid-template-columns:1fr;gap:6px;}
+    .ps-arrow{display:none;}
+    .stats{grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));}
+    table.datatable{font-size:12px;}
+    .spec-grid{grid-template-columns:1fr;}
+    .breakeven-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <nav class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">S</div>
+      <div class="brand-name">Stella Agents</div>
+    </div>
+    <p class="brand-sub">Sales Quick Reference</p>
+
+    <p class="nav-group-label">Suite</p>
+    <ul class="navlist" id="navlist"></ul>
+
+    <div class="sidebar-footer">
+      Internal sales enablement tool.<br/>
+      Not for external/customer distribution.
+    </div>
+  </nav>
+
+  <main class="main" id="main"></main>
+</div>
+
+<script>
+const RESOURCES = {
+  calculatorGuide: "https://docs.google.com/document/d/1zUiRmbd64CYs5QBvyNl_iFTTAEdj0Y8QvxgMNrZJYgE/edit",
+  pricingCalculator: "https://servicetrade.highspot.com/items/6a4e5b91b5d27abfe00f108c?lfrm=srp.5",
+  helpCenter: "https://support.servicetrade.com/",
+  battlecardsNotion: "https://app.notion.com/p/816d05789af74056af1038748b4dce6b",
+  roiCalculators: {
+    schedule: "https://servicetrade.highspot.com/items/6a4fb31a8799a086da681d83?lfrm=srp.6",
+    quote: "https://servicetrade.highspot.com/items/6a4fb3198799a086da681d72?lfrm=srp.7",
+    collect: "https://servicetrade.highspot.com/items/6a4fb3175d0db427e32ee9ac?lfrm=srp.13",
+    invoice: "https://servicetrade.highspot.com/items/6a4fb3180b3e593f40b0b76b?lfrm=srp.8"
+  },
+  onePagers: {
+    schedule: "https://docs.google.com/document/d/16iikbsIOIFgJEFfku-fRH44oklqeLSH1pbubiW6d4S0/edit",
+    quote: "https://docs.google.com/document/d/1zSwD1UkKBV8xqDCrDnB-CQBfFamZOBBpxL26bw3yFQU/edit",
+    invoiceCollect: "https://docs.google.com/document/d/1sN2s2AmEilyLzbHqoKQFhWh2RkuNRTWc41_Jx4sf2TA/edit"
+  }
+};
+
+const PRICING = {
+  model: "Flat annual Platform Fee per agent + tiered Usage Fee per \u201caction\u201d (rate declines with volume, like a tax bracket).",
+  platformFee: "$20,000 / agent / year (list)",
+  bundleDiscount: "5% off platform fee per additional agent (stacks)",
+  earlyAdopterDiscount: "10\u201320% off list seen in deals \u2014 confirm with deal desk",
+  usageDiscount: "Never discounted",
+  usageRules: "Use-it-or-lose-it annually \u2014 99-action free buffer, then auto-upgrades to next 100-unit block",
+  billing: "Platform fee + usage commitment billed upfront, annually \u2014 no trial yet",
+  formula: "Net Annual Benefit = Calculator's Estimated Annual Impact \u2212 Annual Stella Cost.  ROI% = Net Annual Benefit \u00f7 Annual Stella Cost \u00d7 100.  Payback (months) = Annual Stella Cost \u00f7 (Estimated Annual Impact \u00f7 12).",
+  guidance: "Ask discovery questions first, calculate second. Because the platform fee is fixed and the lowest usage tiers cost the most per unit, low-volume prospects are the weakest financial case \u2014 run their real numbers before quoting. Negative Net Annual Benefit = disqualify for now, not a bigger discount."
+};
+
+const TIERS = {
+  quote: { unitLabel: "per quote generated", rows: [["0 \u2013 500","$20.00"],["501 \u2013 2,000","$14.00"],["2,001 \u2013 4,000","$10.00"],["4,001 \u2013 8,000","$5.00"],["8,001 \u2013 20,000","$2.50"],["20,001+","$2.00"]] },
+  schedule: { unitLabel: "per appointment accepted", rows: [["0 \u2013 1,000","$15.00"],["1,001 \u2013 2,000","$10.00"],["2,001 \u2013 5,000","$7.00"],["5,001 \u2013 10,000","$4.00"],["10,001 \u2013 25,000","$1.75"],["25,001 \u2013 100,000","$1.00"],["100,001+","$0.75"]] },
+  invoice: { unitLabel: "per completed invoice synced to the FSM", rows: [["0 \u2013 1,000","$10.00"],["1,001 \u2013 3,000","$7.50"],["3,001 \u2013 5,000","$7.00"],["5,001 \u2013 20,000","$1.40"],["20,001 \u2013 60,000","$0.80"],["60,001+","$0.50"]] },
+  collect: { unitLabel: "per invoice entering the collections process", inferred: true, rows: [["0 \u2013 1,000","$10.00"],["1,001 \u2013 3,000","$7.50"],["3,001 \u2013 5,000","$7.00"],["5,001 \u2013 20,000","$1.40"],["20,001 \u2013 60,000","$0.80"],["60,001+","$0.50"]] }
+};
+
+const DATA = {
+  overview: {
+    label: "Overview",
+    tag: "Start here",
+    eyebrow: "Stella Agents · Sales Quick Reference",
+    title: "Stella Agents",
+    tagline: "Schedule · Quote · Invoice · Collect — the AI suite that ends operational drag in commercial field service.",
+    isOverview: true,
+    lede: "Stella is ServiceTrade's suite of AI agents that ends the operational drag costing commercial field service teams revenue — by eliminating busywork, applying tribal knowledge instantly, and clearing the path to scalable growth. Stella Agents are built into ServiceTrade's actual workflows, not bolted on from outside. They handle multi-step tasks using your operational data and Trade Intelligence — 14 years of commercial service history across 48 million tracked assets — with every output going through human review.",
+    chips: ["Stella Schedule", "Stella Quote", "Stella Invoice", "Stella Collect"],
+    chipsSoon: ["Stella Service — Coming Soon", "Stella Sell — Coming Soon"],
+    personas: [
+      ["VP / Director of Operations", "Operational drag, bottlenecks, inconsistent execution", "Throughput, predictability, scaling without friction"],
+      ["GM / Business Owner", "Missing revenue due to backlogs and process inefficiency", "Revenue delivered, margin, growth without adding headcount"],
+      ["Sales / Service Leadership", "Quote and invoice backlogs, accuracy and consistency risk", "Speed-to-quote, pull-through, fewer write-offs, standards"],
+      ["Schedulers / Dispatch", "Too many manual handoffs and coordination", "Capacity, fewer interruptions, smoother planning"]
+    ],
+    alternatives: ["ServiceTitan", "BuildOps", "InspectPoint", "Uptick", "Salesforce Field Service", "Manual / DIY management", "ChatGPT / Gemini", "Spreadsheets & BI tools"],
+    positioningMatrix: [
+      ["Stella Schedule", "They lead on breadth \u2014 marketing, analytics, dispatch grid \u2014 but scheduling depth is shallow. Buyers note Titan fills the board; it doesn't decide what belongs on it. AI scheduling still developing.", "Scheduling is actually a negative driver in BuildOps losses. BuildOps AI stops at suggesting a technician for a job \u2014 Stella factors in technician fit AND business priorities (SLA, utilization, revenue impact)."],
+      ["Stella Quote", "Titan Intelligence bundles AI quoting into Pro Products with high data context, but tiered/per-seat pricing and a residential-first platform DNA. No multi-deficiency batching called out.", "BuildOps bundles a basic AI quoting feature with medium data context. Stella Quote's 10-record historical analysis, multi-deficiency batching, and template/standards integration go deeper."],
+      ["Stella Invoice", "Atlas invoice review automation is early preview and residential-first; reviewers cite invoice functionality issues. Commercial billing capability is nascent \u2014 no rules engine or exception flagging.", "OpsAI Invoice Summary Generation only writes a customer-facing description \u2014 functionally equal to our existing SmartSummary. No billing-rules engine, no exception flagging, no found-revenue detection at all."],
+      ["Stella Collect", "AR module allows note-taking and bulk statement emailing only \u2014 manual and static. No automated outreach cadences, no email-open tracking, no AI contact finder. Category gap, not a feature gap.", "No collections product exists. Their AR story ends at invoice generation and ERP sync \u2014 post-invoice collections is an unaddressed gap in the platform."]
+    ],
+    positioningNote: "Uptick shows up as a secondary competitor specifically on Stella Invoice and Stella Collect deals (template-driven invoicing, no AI construction or automated outreach \u2014 see each product's battlecard). Mira was evaluated as an adjacent AI-invoicing/compliance player during Stella Quote's PRD phase but is not a direct quoting competitor.",
+    objections: [
+      ["\u201cWe already use AI tools like ChatGPT.\u201d", "ChatGPT is useful for generating content, but it sits outside the workflows that actually move service work forward. Stella operates inside ServiceTrade, where jobs, assets, deficiencies, quotes, schedules, and service history already live \u2014 so it can apply real operational context and take action, instead of leaving people to copy, paste, check, and coordinate manually."],
+      ["\u201cWe have an FSM suite that already says it has AI.\u201d", "A lot of FSM AI is still assistive \u2014 it summarizes, suggests, or adds an AI label to an existing feature. Stella is built specifically for commercial service workflows and backed by Trade Intelligence, so it can act on real service context across quoting, scheduling, service, and billing. The difference isn't having AI \u2014 it's having AI that understands the workflow and moves revenue-critical work forward."],
+      ["\u201cIs this replacing people, or running fully autonomously?\u201d", "No. Stella is designed to help teams move faster with more control, not remove people from the process. It takes on repetitive coordination work, prepares and validates details, and prompts next steps \u2014 people stay focused on customer relationships, judgment calls, and exceptions. Human review and guardrails are built into every workflow."],
+      ["\u201cHow do we trust it? What if it makes a mistake?\u201d", "Stella is built with validation layers, human-in-the-loop review, and ongoing monitoring, so teams can understand, verify, and correct outputs before work moves forward. It's grounded in Trade Intelligence built from 14 years of commercial service history and 48 million tracked assets \u2014 giving it the operational context to produce explainable, service-specific outputs instead of generic AI guesses."],
+      ["\u201cDoes this only work if we switch our FSM/billing to ServiceTrade?\u201d", "New Stella deals are sold integrated with ServiceTrade as the FSM. If a prospect bills or schedules from a different system today, that's a legitimate discovery question, not an automatic disqualifier \u2014 most commercial contractors already bill out of their FSM, and this is also a natural on-ramp to a broader ServiceTrade conversation."]
+    ]
+  },
+
+  schedule: {
+    label: "Stella Schedule",
+    tag: "Available",
+    eyebrow: "Stella Agents · Sales Quick Reference",
+    title: "Stella Schedule",
+    tagline: "More billable hours. Stella recommends. Schedulers decide.",
+    what: "An AI scheduling agent embedded in ServiceTrade that builds technician schedules around business priorities \u2014 SLA urgency, utilization, drive time, and workload balance \u2014 instead of simply filling the next open time slot. Every recommendation shows its reasoning, and schedulers review, adjust, and approve before anything goes live.",
+    stats: [["+20%","Billable hours per shift"],["-30%","Drive time"],["+20%","SLAs met"]],
+    pain: [
+      "Scheduling knowledge trapped in one or two people's heads, making quality fragile when your best scheduler is out or overloaded",
+      "Manual, all-day rework every time a callout, urgent job, or moved window hits the board",
+      "Technicians assigned but utilization underperforming, with SLA risk building silently underneath",
+      "No visibility into drive time or workload imbalance until it's already hurt a shift"
+    ],
+    builtFor: [
+      "Operational and office leadership in commercial service businesses (VP/Director of Ops, GM, Owner, Service Manager, COO)",
+      "Dispatch and scheduling teams juggling technician skills, certifications, SLA deadlines, and customer constraints manually",
+      "Businesses with enough job volume and technician count that manual board rebuilding is a daily time sink"
+    ],
+    notBuiltFor: [
+      "Residential-first service businesses \u2014 Stella is purpose-built for commercial field service, not residential dispatch",
+      "Very small teams with only one or two technicians and simple, low-change schedules",
+      "Teams looking for a fully autonomous scheduler with no human review \u2014 Stella recommends, schedulers still approve"
+    ],
+    focus: [
+      ["Every schedule change today triggers a chain of manual rework across the whole board.", "Tell Stella what changed in plain language and it recalculates the board instantly \u2014 no rebuilding from scratch."],
+      ["Capacity is being assigned, but billable hours and SLA performance are still underperforming.", "Stella builds around throughput, SLA performance, and utilization \u2014 not just nearest-available-tech \u2014 and shows the cost of the current plan before the day starts."],
+      ["Scheduling quality depends entirely on your best (and busiest) scheduler.", "Stella puts operational knowledge into the system so expert-level scheduling is repeatable, not fragile."]
+    ],
+    personaNote: null,
+    personas: [
+      ["Operational Leader", "Primary Buyer", "Runs a high-performing service operation across teams, offices, and technicians; manual scheduling makes performance inconsistent and risk hard to catch early.", "Operational consistency, technician utilization, capacity planning, SLA performance, workload balance."],
+      ["Owner / GM", "Economic Decision Maker", "Wants to grow revenue without letting scheduling drag limit capacity, service quality, or profitability.", "Revenue growth, profitability, technician productivity, scaling without adding headcount."],
+      ["Service Manager", "Influencer", "Feels the consequences when schedules break down: wrong-fit assignments, missed SLAs, callbacks, escalations.", "Right tech on the right job, protected commitments, fewer callbacks, stronger SLA execution."],
+      ["Scheduler / Dispatcher", "Primary User", "Builds and constantly adjusts the board while balancing technician skills, routes, and shifting priorities manually.", "Less manual board-building, faster schedule creation, clear tradeoffs, confidence the plan will work."],
+      ["CFO / COO", "Economic Influencer", "Wants revenue yield and margin improvement without adding cost; scheduling inefficiency shows up invisibly as underutilized labor.", "Billable utilization, labor productivity, margin protection, measurable ROI from AI investment."]
+    ],
+    qualification: {
+      unit: "One accepted appointment (click of \u201cAccept Appointment\u201d). Re-running or refining the board before accepting is free.",
+      strongFit: [
+        ["Jobs are planned, just not scheduled", "A backlog of booked appointments \u2014 recurring inspections, planned maintenance, contracted visits \u2014 needs assigning to technicians and the calendar. The work is defined; scheduling is the bottleneck."],
+        ["Confirmation-window scheduling is the primary pain", "The team is mainly confirming/scheduling work 2\u201314 days out, not same-day dispatch triage or long-range capacity planning \u2014 Stella's core sweet spot at GA."],
+        ["Route complexity is a real problem", "Multiple technicians, spread-out sites, and drive time are variables the scheduler is trying to balance manually, and inefficient routing is visibly costing billable hours."],
+        ["ServiceTrade is actively used for scheduling", "Appointments, technicians, and customer records are consistently maintained in ServiceTrade Core \u2014 clean, complete data means better recommendations from day one."]
+      ],
+      notFit: [
+        ["Jobs aren't scoped/defined before hitting the schedule", "The team is still deciding appointment count, tech count, and duration at scheduling time. Stella needs appointments already planned and defined \u2014 it can't do anything useful with an appointment that has no duration, tech count, or window set.", "Re-engage once job scoping happens consistently upstream of scheduling."],
+        ["Primarily a day-of dispatch operation", "The team is mostly reacting same-day \u2014 callouts, urgent rescheduling, last-minute changes. Day-Of Dispatch mode isn't available at GA.", "Be transparent about the limitation. If they also have a near-term confirmation-window need, there may be a partial fit worth exploring. Re-engage when Day-Of Dispatch ships."]
+      ],
+      breakeven: {
+        low: { rows: [["Volume","~500 appts/yr"],["Platform Fee","$20,000"],["Usage (500 \u00d7 $15)","$7,500"]], total: "$27,500/yr", verdict: "Unlikely cleared by a +20% billable-hours lift at this volume \u2014 before any bundle/EA discount." },
+        healthy: { rows: [["Volume","300,000 appts/yr"],["Platform Fee","$20,000"],["Usage (blended $1.06/ea)","$317,250"]], total: "$337,250/yr", totalLabel: "Annual Stella Cost", verdict: "Real Marmic example: projected $25M/yr revenue impact vs. $337K cost \u2014 easy yes." }
+      },
+      rule: "Run the prospect's technician count and appointment volume through the Highspot calculator before quoting. Negative Net Annual Benefit \u2192 disqualify for now, don't just discount harder."
+    },
+    resources: {
+      onePager: RESOURCES.onePagers.schedule,
+      onePagerLabel: "One-Pager",
+      calculator: RESOURCES.roiCalculators.schedule,
+      calculatorGuide: RESOURCES.calculatorGuide,
+      help: RESOURCES.helpCenter,
+      helpLive: false
+    },
+    battlecards: [
+      {
+        competitor: "ServiceTitan",
+        overview: "Founded 2012, IPO Dec 2024. Strong residential brand pushing into commercial; lacks control for multi-location commercial businesses. Rigid capacity planning can't hold jobs without assigning a tech.",
+        pricing: "~$300/user/month",
+        weaknesses: ["Built for residential", "Poor mobile experience", "Rigid capacity planning", "Weak asset tracking"],
+        winCondition: "Win when the buyer needs commercial/industrial service management, complex multi-location service agreements, or a mobile app that actually works for field technicians.",
+        howWeWin: "Don't position Stella Schedule as a dispatch replacement \u2014 position it as the intelligence layer that decides what belongs on the dispatch board and why. ServiceTitan's dispatch grid is capable; their AI scheduling is still developing and buyers say it's better at filling the schedule than optimizing it.",
+        attack: { topic: "Rigid Capacity Planning", description: "ServiceTitan can't schedule a future appointment without assigning a specific technician \u2014 no \u2018holding tank\u2019 queue for unassigned work, forcing premature commitments.", ourCapability: "ServiceTrade lets schedulers queue jobs without requiring immediate technician assignment, enabling real capacity planning and optimized route assignment as schedules firm up.", killShot: false }
+      },
+      {
+        competitor: "BuildOps",
+        overview: "Founded 2018. Positions as an AI-native commercial contractor platform with connected dispatch and field ops. Scheduling/dispatch is actually a negative driver in their losses \u2014 buyers who cared about scheduling depth tended not to choose BuildOps.",
+        pricing: "~$200\u2013300/user/month",
+        weaknesses: ["Construction-focused", "Weak asset tracking", "Two-platform dependency", "Limited fire support"],
+        winCondition: "Win when the buyer's primary pain is scheduling quality or measurable schedule performance \u2014 not ERP integration or mobile field execution.",
+        howWeWin: "Position against BuildOps on scheduling outcomes, not scheduling features. BuildOps may check the scheduling box; Stella Schedule shows whether the schedule is actually improving utilization, reducing travel, and protecting SLAs. BuildOps' AI stops at suggesting a technician for a job \u2014 it doesn't factor in business priority.",
+        attack: { topic: "Weak Asset-Service-Deficiency Connection", description: "BuildOps has weak connections between specific assets, the service performed on them, and deficiencies found \u2014 hard to see equipment history or convert deficiencies to quotes systematically.", ourCapability: "ServiceTrade's asset-centric data model ties every service, deficiency, quote, and repair to specific equipment with photos and documentation, feeding directly into smarter scheduling decisions.", killShot: false }
+      }
+    ]
+  },
+
+  quote: {
+    label: "Stella Quote",
+    tag: "Available",
+    eyebrow: "Stella Agents · Sales Quick Reference",
+    title: "Stella Quote",
+    tagline: "Turn documented deficiencies into approved revenue in minutes, not days.",
+    what: "An AI quoting agent that automatically generates ready-to-review, multi-deficiency quotes \u2014 pulling in asset history, parts, labor, scope, and your existing pricing standards \u2014 so estimators stop rebuilding scope from scratch for every job.",
+    stats: [["Faster","Speed to quote"],["Higher","Quote approval rate"],["More","Pull-through revenue captured"]],
+    pain: [
+      "Every deficiency sitting in the backlog is revenue already found but not yet captured \u2014 and it cools the longer it sits",
+      "Estimators manually reconstructing scope, labor, and pricing from memory for each deficiency",
+      "Inconsistent quote quality and language depending on who built the quote",
+      "Slow speed-to-quote pushing cash collection further out and lowering approval rates"
+    ],
+    builtFor: [
+      "Owner, GM, President, Service Manager, COO in commercial service businesses with a documented deficiency/quote workflow",
+      "Estimators and sales/service leadership focused on speed-to-quote, approval rates, and margin protection",
+      "ServiceTrade Premium and Enterprise customers (Stella Quote is a paid add-on)"
+    ],
+    notBuiltFor: [
+      "Businesses that don't track deficiencies or quote from documented field findings in ServiceTrade",
+      "Teams wanting quotes sent without any human review \u2014 every draft still requires estimator review and approval",
+      "Standard/base-tier ServiceTrade customers not on Premium or Enterprise plans"
+    ],
+    focus: [
+      ["Documented deficiencies sit in a backlog while the opportunity cools.", "Stella pulls all of a customer's open deficiencies into a single structured, ready-to-review quote in seconds."],
+      ["Quote quality and consistency depend on who happens to build it.", "Stella applies your existing pricing logic and templates, so scope and standards stay consistent no matter who's on the desk."],
+      ["Estimators spend most of their time on repetitive quote prep instead of complex, high-value work.", "Stella handles the routine rebuilds; estimators review, edit, and approve \u2014 freeing capacity for judgment-intensive work."]
+    ],
+    personaNote: null,
+    personas: [
+      ["Service Operations Leader", "Primary Buyer", "Feels quote volume growing faster than the team's ability to keep up; watches backlog and turnaround time directly.", "Speed-to-quote, backlog size, team capacity."],
+      ["Owner / GM / President", "Economic Decision Maker", "Accountable for revenue capture, margin protection, and scaling without adding headcount.", "Revenue delivered, margin, predictability, capacity."],
+      ["Sales / Estimator", "Primary User", "Rebuilds routine deficiency quotes daily, often from memory \u2014 the same knowledge lives only in their head.", "Less busywork, more time on high-value, complex proposals."],
+      ["Sales / Service Leadership", "Influencer", "Owns quote and invoice backlog risk \u2014 accuracy and consistency vary by who's on the desk.", "Approval rates, pull-through, fewer write-offs, consistent standards."]
+    ],
+    qualification: {
+      unit: "One click of \u201cConfirm & Generate\u201d (generating a Stella Quote). Everything after \u2014 chat edits, template changes, prompt refinements \u2014 is free.",
+      strongFit: [
+        ["Deficiency volume", "A large and growing number of open deficiencies sitting in the pipeline \u2014 the team knows the backlog is a problem and can point to specific work that isn't moving."],
+        ["Branch count", "Multiple locations with different estimators quoting the same work differently, and leadership is aware the inconsistency is creating operational and margin risk."],
+        ["Estimator / salesperson capacity", "Experienced estimators spend the majority of their time rebuilding routine quotes, so complex, high-value proposals aren't getting the attention they deserve."],
+        ["Pricing maturity", "Established pricing logic exists (even if it lives in spreadsheets or people's heads) or there are existing quote templates \u2014 a \u201cright way\u201d to quote that Stella can learn and apply."],
+        ["Historical data", "The customer has enough ServiceTrade history with similar deficiency work for Stella to recognize patterns and apply them to new quotes."],
+        ["Quote turnaround", "Quotes routinely take days or weeks to reach the customer, and leadership can connect that delay to lost or delayed pull-through revenue."]
+      ],
+      notFit: [
+        ["High deficiencies-per-quote", "The business produces large inspection-driven quotes with many deficiencies per quote \u2014 Stella can handle part of that volume but not all of it yet.", "Flag for future outreach as multi-deficiency handling scales. If moving forward now, set expectations that Stella is best suited to targeted deficiency quotes, not large inspection outputs."],
+        ["Informal deficiency workflow", "A quoting process exists but is inconsistently followed across branches or estimators \u2014 Stella needs a stable process to plug into.", "Work with their CSM to define and stabilize the deficiency documentation workflow first."],
+        ["Thin historical data", "Relatively new to ServiceTrade or gaps in deficiency history \u2014 not enough pattern data for Stella to generate reliable drafts yet.", "Set expectations upfront: Stella needs time to build up data before drafts are highly accurate. Frame it as a ramp, not a switch."]
+      ],
+      breakeven: {
+        low: { rows: [["Volume","~300 quotes/yr"],["Platform Fee","$20,000"],["Usage (300 \u00d7 $20)","$6,000"]], total: "$26,000/yr", verdict: "Needs a provable pull-through lift on just 300 quotes \u2014 the weakest financial case." },
+        healthy: { rows: [["Volume","2,500 quotes/yr"],["Platform Fee","$20,000"],["Usage (blended $14.40/ea)","$36,000"]], total: "$56,000/yr", verdict: "Deck example: easy to justify against a 33%-approval-rate lift on real deficiency backlog." }
+      },
+      rule: "Ask discovery first: quotes/month, average revenue per quote won, current win rate. Run the Highspot calculator before quoting \u2014 negative Net Annual Benefit means wait for volume, don't discount harder."
+    },
+    resources: {
+      onePager: RESOURCES.onePagers.quote,
+      onePagerLabel: "One-Pager",
+      calculator: RESOURCES.roiCalculators.quote,
+      calculatorGuide: RESOURCES.calculatorGuide,
+      help: RESOURCES.helpCenter,
+      helpLive: false
+    },
+    battlecards: [
+      {
+        competitor: "ServiceTitan (Titan Intelligence)",
+        overview: "Markets AI quoting bundled into Pro Products with high historical-job data context, but on tiered/per-seat pricing. Investors view them as the \u201cAI company\u201d in the space \u2014 heavier R&D spend, heavier marketing.",
+        pricing: "Tiered / per-seat (Pro Products)",
+        weaknesses: ["Built for residential", "No deficiency tracker", "Weak asset tracking"],
+        winCondition: "Win when the prospect's real pain is quoting depth and consistency, not platform breadth \u2014 and when they're evaluating fresh rather than deeply embedded in ServiceTitan already.",
+        howWeWin: "ServiceTitan has no dedicated deficiency-tracking workflow \u2014 repair opportunities are captured as tags buried in job notes (\u2018tag-apalooza\u2019), with no structured path from deficiency to quote to approval. Stella Quote's workflow is fully structured end-to-end.",
+        attack: { topic: "No Dedicated Deficiency Tracker", description: "Repair opportunities are captured as tags buried in job notes with no structured path from deficiency identification \u2192 asset linkage \u2192 customer quote \u2192 approval tracking, so repair revenue systematically leaks.", ourCapability: "ServiceTrade's deficiency workflow is fully structured: tech documents in the field with photos/notes \u2192 auto-flows to the office \u2192 professional quote with visual evidence sent to the customer \u2192 tracked through approval.", killShot: true }
+      },
+      {
+        competitor: "BuildOps",
+        overview: "Bundles a basic AI quoting feature with medium data context. Field quoting is limited \u2014 long load times and rigid processes mean technicians can't easily generate repair quotes from the field.",
+        pricing: "Seat-based",
+        weaknesses: ["Construction-focused", "Weak asset tracking", "Limited fire support"],
+        winCondition: "Win when speed-to-cash and field quoting matter \u2014 same-day quotes from the field, not a multi-step office process.",
+        howWeWin: "BuildOps' quoting stops at basic scope suggestions with no multi-deficiency batching or deep historical-job analysis. Stella Quote analyzes 10+ historical records per deficiency and batches multiple deficiencies into one structured quote.",
+        attack: { topic: "Speed to Cash \u2014 Limited Field Quoting", description: "BuildOps has long load times, rigid processes, and missing field quoting capabilities \u2014 technicians can't easily generate repair quotes from the field, reproducing the same deficiency-to-quote delay that reduces pull-through revenue.", ourCapability: "ServiceTrade enables technicians to capture deficiencies and send professional repair quotes \u2014 complete with photos, notes, and transparent pricing \u2014 directly from the field, same day as the inspection.", killShot: false }
+      }
+    ]
+  },
+
+  invoice: {
+    label: "Stella Invoice",
+    tag: "Available",
+    eyebrow: "Stella Agents · Sales Quick Reference",
+    title: "Stella Invoice",
+    tagline: "Stop revenue from sitting idle. Move completed work to billing, fast.",
+    what: "An AI billing agent that reads technician notes, checks completed work against billing rules, flags exceptions, and applies the right details automatically \u2014 so billers move straight to final review instead of manual data entry and cross-checking.",
+    stats: [["3x","Faster invoice processing*"],["-33%","Shorter billing cycles*"]],
+    statNote: "*Reported by current Mura customers, the AI invoicing product now rebranded as Stella Invoice.",
+    pain: [
+      "Manual review of technician notes and completed-job details before an invoice can go out",
+      "Billing errors, missed billing-rule exceptions, and inconsistent application of customer-specific rules",
+      "Delays between completed work and billed revenue that stretch out cash collection",
+      "Preventable write-offs and disputes caught only after the fact, if at all"
+    ],
+    builtFor: [
+      "Commercial service businesses that invoice out of their FSM (most contractors) rather than a separate billing system",
+      "Teams with a dedicated billing function \u2014 even a small one \u2014 where volume makes manual review a bottleneck",
+      "Finance/CFO personas who prioritize billing efficiency, DSO, and reducing revenue leakage"
+    ],
+    notBuiltFor: [
+      "Teams where billing is an occasional, shared task (e.g., split with dispatch) rather than a dedicated function \u2014 ROI is strongest where there's real invoicing volume",
+      "Businesses that bill primarily out of a separate accounting/ERP system disconnected from ServiceTrade job data",
+      "Teams expecting invoices to go out with zero human review \u2014 billers still complete a final review step"
+    ],
+    focus: [
+      ["Manual invoice prep from technician notes is slow and error-prone.", "Stella reads technician notes, identifies customer and billing-rule exceptions, and applies the changes automatically \u2014 billers only need a final review."],
+      ["Billing delays stretch the gap between completed work and cash collected.", "Stella moves completed work toward billing faster, catching issues before they become delays, write-offs, or disputes."],
+      ["Financial leadership (CFO/Controller) doesn't see billing efficiency as a lever \u2014 until they see the numbers.", "Lead with DSO and billing-cycle metrics; Mura customers report 3x faster invoice processing and 33% shorter billing cycles."]
+    ],
+    personaNote: "Draft \u2014 directional personas reasoned from who owns each metric; not yet confirmed via a formal Marketing Campaign Brief the way Schedule and Quote are.",
+    personas: [
+      ["Billing Manager / AR Manager / Controller", "Primary Champion", "Owns biller headcount and time-to-invoice \u2014 feels a growing invoice backlog directly.", "Biller capacity, invoice accuracy, time-to-invoice."],
+      ["CFO / VP Finance", "Economic Buyer", "Accountable for DSO and margin; billing accuracy suffers when rules live in billers' heads instead of the system.", "DSO, margin protection, reduced revenue leakage."],
+      ["Billers", "End User", "Manually reconstructs line items, pricing rules, and markups from memory for every invoice.", "Reviewing instead of building; fewer disputed-invoice calls."]
+    ],
+    qualification: {
+      draft: true,
+      unit: "One completed invoice pushed back (synced) to the FSM \u2014 fires at final sync, not at draft or edit. Construction/progressive billing isn't handled yet.",
+      strongFit: [
+        ["Bills out of the FSM", "Most invoicing happens directly out of ServiceTrade rather than a disconnected accounting/ERP system \u2014 this is true of most commercial contractors and is where Stella Invoice plugs in cleanly."],
+        ["Dedicated billing function", "There's a real biller headcount (even a small one) where invoice volume makes manual review a bottleneck \u2014 the \u201ctriple a team of 3 billers\u2019 output\u201d story lands here."],
+        ["Growing invoice volume", "Invoice volume is growing faster than the billing team, or is expected to as the business scales \u2014 the efficiency case is about avoided headcount growth, not cuts."],
+        ["CFO/Controller feels DSO pain", "Financial leadership already tracks billing-cycle length or DSO and would recognize 3x faster processing / 33% shorter cycles as meaningful."]
+      ],
+      notFit: [
+        ["Billing is a shared, occasional task", "One person splits billing with dispatch or another role rather than a dedicated biller function.", "Per direct AM/CSM feedback, this is where ROI is weakest \u2014 the tripled-capacity story needs a real team to triple. Qualify carefully rather than disqualify outright; ask what billing volume actually looks like."],
+        ["Bills primarily out of a separate accounting/ERP system", "Job data lives in ServiceTrade but invoicing happens in a disconnected system.", "Not an automatic red flag \u2014 per team guidance, still worth the conversation \u2014 but set expectations that Stella Invoice works from ServiceTrade job data first."],
+        ["Expects zero human review", "The business wants invoices to go out with no biller touch at all.", "Reframe: billers shift from building to reviewing, they don't disappear from the workflow."]
+      ],
+      breakeven: {
+        low: { rows: [["Volume","~500 invoices/yr"],["Platform Fee","$20,000"],["Usage (500 \u00d7 $10)","$5,000"]], total: "$25,000/yr", verdict: "Hard to justify without real biller-headcount savings or leakage recovery behind it." },
+        healthy: { rows: [["Volume","12,000 invoices/yr (ESI)"],["Platform Fee","$20,000"],["Usage (blended $4.07/ea)","$48,800"]], total: "$68,800/yr", verdict: "Real ESI example: 6 billers, ~50-day DSO \u2014 easy to justify against 3x biller capacity." }
+      },
+      rule: "Construction/progressive billing isn't handled yet \u2014 exclude that volume. Run the prospect's real biller headcount and monthly invoice volume through the Highspot calculator before quoting."
+    },
+    resources: {
+      onePager: RESOURCES.onePagers.invoiceCollect,
+      onePagerLabel: "Positioning Doc",
+      calculator: RESOURCES.roiCalculators.invoice,
+      calculatorGuide: RESOURCES.calculatorGuide,
+      help: RESOURCES.helpCenter,
+      helpLive: false
+    },
+    battlecards: [
+      {
+        competitor: "BuildOps",
+        overview: "OpsAI Invoice Summary Generation reads field notes and writes a customer-facing description \u2014 functionally equivalent to ServiceTrade's existing SmartSummary. Marketed as their headline AI invoicing capability.",
+        pricing: "Seat-based",
+        weaknesses: ["Construction-focused", "Weak reporting"],
+        winCondition: "Win by default whenever a prospect needs billing rules, exception flagging, or found-revenue detection \u2014 BuildOps has none of it.",
+        howWeWin: "Stella Invoice assembles the actual invoice \u2014 line items, labor markups, trip charges, customer-specific pricing rules, PO verification \u2014 from completed job data, then flags exceptions before the invoice ships. The \u201cfound revenue\u201d angle (missed materials, trip charges, unapplied markups) has no equivalent in BuildOps.",
+        attack: null
+      },
+      {
+        competitor: "ServiceTitan",
+        overview: "Atlas includes invoice review automation but is in early preview and residential-first. Reviewer feedback cites invoice functionality issues and billing complexity; commercial invoicing capability is nascent.",
+        pricing: "~$300/user/month (platform)",
+        weaknesses: ["Built for residential", "Weak reporting"],
+        winCondition: "Win on maturity and commercial focus \u2014 there's no switching cost and no wait for a residential-first roadmap feature to mature.",
+        howWeWin: "Stella Invoice is purpose-built for commercial billing complexity \u2014 multi-branch, multi-rule, high-volume service billing \u2014 a segment ServiceTitan hasn't prioritized on the invoicing side.",
+        attack: null
+      },
+      {
+        competitor: "Uptick",
+        overview: "Template-driven invoicing native to their FSM. No AI invoice construction, no rules engine, no found-revenue detection; billing configuration limitations noted in customer reviews.",
+        pricing: "APAC-priced subscription, less transparent in North America",
+        weaknesses: ["Limited fire support", "No deficiency tracker", "Weak asset tracking"],
+        winCondition: "Win by default with fire & security customers on ServiceTrade \u2014 Uptick has no competitive answer here.",
+        howWeWin: "Stella Invoice brings billing intelligence Uptick doesn't offer and has no announced plans to build. For fire and security customers on ServiceTrade, this is a clear differentiator with zero competitive friction.",
+        attack: null
+      }
+    ]
+  },
+
+  collect: {
+    label: "Stella Collect",
+    tag: "Available",
+    eyebrow: "Stella Agents · Sales Quick Reference",
+    title: "Stella Collect",
+    tagline: "Put collections on autopilot and close balances faster.",
+    what: "An AI collections agent that automatically alerts customers about past-due invoices \u2014 with attachments included \u2014 and keeps AR moving without collectors manually writing emails, tracking spreadsheets, or working from an aging report that's out of date the moment it's downloaded.",
+    stats: [["\u2193 DSO","Days Sales Outstanding"],["Automated","Past-due alerts & follow-up"]],
+    statNote: "Formerly Mura AI Collections \u2014 validated with existing Mura customers now transitioning to the Stella brand.",
+    pain: [
+      "Collectors manually writing and sending past-due emails and attaching PDFs one by one",
+      "Collections tracked in spreadsheets disconnected from real-time account status",
+      "AR aging reports that are stale the second they're downloaded",
+      "High DSO that concerns CFOs and, for PE-backed businesses, gets reported to the board"
+    ],
+    builtFor: [
+      "Businesses with real AR volume \u2014 teams that would benefit from tripling collector output, not a single person doing collections as one of many jobs",
+      "Teams currently using spreadsheets, manual email, or an FSM-only workflow for collections",
+      "CFO / financial leadership focused on DSO and cash flow, especially PE-backed businesses reporting these metrics to a board"
+    ],
+    notBuiltFor: [
+      "Businesses with minimal past-due volume where manual collections isn't a meaningful bottleneck",
+      "Teams requiring deep, native accounting-system integration today \u2014 Stella Collect currently operates without requiring an accounting-system integration, though this may expand over time",
+      "Customers expecting collections to run with zero human oversight \u2014 Stella automates outreach, people still own relationships and exceptions"
+    ],
+    focus: [
+      ["Collectors spend hours a week manually chasing past-due balances.", "Stella automatically alerts customers about past-due invoices, attachments included, without manual email drafting."],
+      ["AR aging data is already stale by the time someone acts on it.", "Stella works from live account status instead of a point-in-time downloaded report."],
+      ["High DSO is a recurring pain point for CFOs and boards, especially at PE-backed companies.", "Lead with DSO reduction \u2014 it's the metric this persona already tracks and reports upward."]
+    ],
+    personaNote: "Draft \u2014 directional personas reasoned from who owns each metric; not yet confirmed via a formal Marketing Campaign Brief the way Schedule and Quote are.",
+    personas: [
+      ["Collections Manager / AR Manager / Controller", "Primary Champion", "Manages collections mostly by hand \u2014 exporting aging reports, tracking spreadsheets, chasing contacts.", "Consistent follow-up, visibility into what's outstanding today."],
+      ["CFO / Treasurer", "Economic Buyer", "Owns DSO and working capital \u2014 directly accountable for cash-flow targets, especially if PE-backed.", "DSO, cash flow, working capital freed up."],
+      ["AR / Billing Team Member", "End User", "The one person (often) manually finding contacts, sending emails, and logging notes \u2014 collections stops when they're out.", "Less manual admin, a live dashboard instead of a stale export."]
+    ],
+    qualification: {
+      draft: true,
+      unit: "One invoice entering the collections process \u2014 counted per invoice, not per reminder/touchpoint (unlimited reminders on that invoice are free).",
+      strongFit: [
+        ["Real AR volume", "Enough past-due volume that tripling collector output would actually matter \u2014 not a single person doing collections as one of several jobs."],
+        ["Manual/spreadsheet workflow today", "Collections runs on exported aging reports, spreadsheets, or manual email \u2014 exactly the workflow Stella Collect replaces with a live dashboard."],
+        ["CFO/Treasurer tracks DSO", "Financial leadership already reports DSO or cash flow upward \u2014 especially PE-backed businesses reporting these metrics to a board."],
+        ["Willing to work without an accounting-system integration for now", "Stella Collect currently operates without requiring an accounting-system integration \u2014 a good fit for teams comfortable with that today."]
+      ],
+      notFit: [
+        ["Minimal past-due volume", "Manual collections isn't a meaningful bottleneck today \u2014 there's not enough AR aging to automate.", "Nurture; revisit as AR volume grows or if a PE transaction/board reporting requirement changes the calculus."],
+        ["Requires deep native accounting-system integration now", "The prospect needs Stella Collect to integrate tightly with their accounting system today.", "Set expectations this may expand over time, but isn't available now \u2014 don't overpromise a timeline."],
+        ["Expects zero human oversight", "Wants collections to run fully hands-off with no relationship ownership.", "Reframe: Stella automates outreach; people still own relationships and exceptions."]
+      ],
+      breakeven: {
+        low: { rows: [["Volume","~500 invoices/yr"],["Platform Fee","$20,000"],["Usage (500 \u00d7 $10)","$5,000"]], total: "$25,000/yr", verdict: "Needs a real labor-savings and DSO story behind it \u2014 weak case at this volume." },
+        healthy: { rows: [["Volume","2,000 invoices/yr"],["Platform Fee","$20,000"],["Usage (blended $8.75/ea)","$17,500"]], total: "$37,500/yr", verdict: "Deck's generic example \u2014 justified against labor savings + DSO improvement." }
+      },
+      rule: "Tier pricing for Collect isn't explicitly confirmed (inferred from the deck's worked example \u2014 see note below the table). Run invoice volume, collections headcount/hours, and current DSO through the Highspot calculator before quoting."
+    },
+    resources: {
+      onePager: RESOURCES.onePagers.invoiceCollect,
+      onePagerLabel: "Positioning Doc",
+      calculator: RESOURCES.roiCalculators.collect,
+      calculatorGuide: RESOURCES.calculatorGuide,
+      help: RESOURCES.helpCenter,
+      helpLive: false
+    },
+    battlecards: [
+      {
+        competitor: "BuildOps",
+        overview: "No collections product exists. Their AR story ends at invoice generation and ERP sync \u2014 post-invoice collections is an unaddressed gap in the platform.",
+        pricing: "Seat-based (no collections module)",
+        weaknesses: ["Construction-focused"],
+        winCondition: "Win by default in any BuildOps-adjacent conversation where the prospect has aging AR \u2014 they have nowhere to go inside BuildOps.",
+        howWeWin: "Stella Collect is the only purpose-built answer for commercial field service collections in a BuildOps evaluation. There's no incumbent feature to displace, just a gap to fill.",
+        attack: null
+      },
+      {
+        competitor: "ServiceTitan",
+        overview: "AR module allows note-taking, bulk statement emailing, and aging-bucket views \u2014 manual and static. No automated outreach cadences, no email tracking, no AI contact finder. Atlas AR roadmap targets construction billing cycles, not service collections.",
+        pricing: "~$300/user/month (platform)",
+        weaknesses: ["Built for residential", "Weak reporting"],
+        winCondition: "Win by reframing this as a category gap, not a feature gap \u2014 ServiceTitan's commercial AR tooling is underdeveloped by their own residential-first focus.",
+        howWeWin: "Stella Collect's live dashboard, automated outreach, email open tracking, and AI-powered contact finder are meaningfully ahead of what ServiceTitan offers commercial customers today.",
+        attack: null
+      },
+      {
+        competitor: "Uptick",
+        overview: "Invoice status visibility and a customer portal exist, but no automated collections workflow, no aging dashboard bridging FSM and ERP, and no outreach automation. Their AR story ends at \u201cdid they pay yet.\u201d",
+        pricing: "APAC-priced subscription, less transparent in North America",
+        weaknesses: ["Limited fire support", "Weak asset tracking"],
+        winCondition: "Same white space as BuildOps \u2014 Uptick customers with collections problems have no in-platform answer.",
+        howWeWin: "Stella Collect enters as the purpose-built solution with no incumbent to displace, especially relevant for fire & security customers.",
+        attack: null
+      }
+    ]
+  }
+};
+
+const ORDER = ["overview","schedule","quote","invoice","collect"];
+
+function el(tag, cls, html){
+  const e = document.createElement(tag);
+  if(cls) e.className = cls;
+  if(html !== undefined) e.innerHTML = html;
+  return e;
+}
+
+function renderNav(activeKey){
+  const navlist = document.getElementById("navlist");
+  navlist.innerHTML = "";
+  ORDER.forEach(key => {
+    const d = DATA[key];
+    const li = document.createElement("li");
+    const btn = document.createElement("button");
+    btn.className = "nav-btn" + (key === activeKey ? " active" : "");
+    btn.innerHTML = "<span>" + d.label + "</span><span class=\"tag\">" + d.tag + "</span>";
+    btn.addEventListener("click", () => go(key));
+    li.appendChild(btn);
+    navlist.appendChild(li);
+  });
+}
+
+function statBoxesHTML(stats){
+  return '<div class="stats">' + stats.map(s => '<div class="stat-box"><span class="val">' + s[0] + '</span><div class="lab">' + s[1] + '</div></div>').join("") + '</div>';
+}
+
+function resourceRowHTML(res){
+  const cal = '<a class="resource-btn" href="' + res.calculator + '" target="_blank" rel="noopener"><span class="ic">\u{1F4CA}</span> ROI Calculator</a>';
+  const guide = res.calculatorGuide ? ('<a class="resource-btn" href="' + res.calculatorGuide + '" target="_blank" rel="noopener"><span class="ic">\u{1F4D1}</span> Calculator Sales Guide</a>') : "";
+  const one = '<a class="resource-btn" href="' + res.onePager + '" target="_blank" rel="noopener"><span class="ic">\u{1F4C4}</span> ' + (res.onePagerLabel || "One-Pager") + '</a>';
+  const help = '<a class="resource-btn" href="' + res.help + '" target="_blank" rel="noopener" title="Stella-specific articles are still being published"><span class="ic">\u{1F4AC}</span> Help Center (articles in progress)</a>';
+  const battle = '<a class="resource-btn" href="#battlecards-anchor"><span class="ic">\u{1F94A}</span> Jump to Battlecards</a>';
+  return '<div class="resource-row">' + cal + guide + one + help + battle + '</div>';
+}
+
+function personaTableHTML(personas){
+  return '<table class="datatable"><tr><th>Persona</th><th>Role</th><th>Pain / Context</th><th>What They Care About</th></tr>' +
+    personas.map(p => '<tr><td><strong>' + p[0] + '</strong></td><td><span class="role-badge">' + p[1] + '</span></td><td>' + p[2] + '</td><td>' + p[3] + '</td></tr>').join("") +
+    '</table>';
+}
+
+function weaknessChips(list){
+  return '<div class="weakness-row">' + list.map(w => '<span class="weakness-chip">' + w + '</span>').join("") + '</div>';
+}
+
+function tierTableHTML(tierData){
+  const rows = tierData.rows.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>').join("");
+  return '<table class="datatable" style="margin-top:8px;"><tr><th>Volume (annual)</th><th>Price ' + tierData.unitLabel + '</th></tr>' + rows + '</table>' +
+    (tierData.inferred ? '<p class="stat-note">Inferred from the pricing deck\u2019s worked example (Collect\u2019s $8.75/ea blended rate at 2,000 invoices matches Invoice\u2019s tier table exactly) \u2014 the deck\u2019s tier slide appears to have a copy/paste error and shows \u201cSchedule\u201d twice instead of a distinct Collect table. Confirm with PMM before quoting a large Collect deal.</p>' : "");
+}
+
+function breakevenCardHTML(kind, b){
+  const isLow = kind === "low";
+  const rows = b.rows.map(r => '<div class="be-row"><span class="lab">' + r[0] + '</span><span class="val">' + r[1] + '</span></div>').join("");
+  return `
+    <div class="be-card">
+      <div class="be-head ${isLow ? 'low' : 'healthy'}">${isLow ? '\u26A0\uFE0F Low Volume \u2014 Weak Case' : '\u2705 Healthy Volume \u2014 Easy Yes'}</div>
+      <div class="be-body">
+        ${rows}
+        <div class="be-total"><span>${b.totalLabel || 'Annual Stella Cost'}</span><span>${b.total}</span></div>
+        <div class="be-verdict">${b.verdict}</div>
+      </div>
+    </div>`;
+}
+
+function qualificationHTML(q, tierData){
+  const strongRows = q.strongFit.map(s => '<tr><td><strong>' + s[0] + '</strong></td><td>' + s[1] + '</td></tr>').join("");
+  const notRows = q.notFit.map(s => '<tr><td><strong>' + s[0] + '</strong></td><td>' + s[1] + '</td><td>' + s[2] + '</td></tr>').join("");
+  return `
+    <div class="qual-block">
+      <div class="qual-sub ok">\u{1F7E2} Strong Fit \u2014 Prioritize for outreach</div>
+      <table class="datatable"><tr><th style="width:26%;">Signal</th><th>What it looks like</th></tr>${strongRows}</table>
+    </div>
+    <div class="qual-block">
+      <div class="qual-sub warn">\u{1F7E1}\u{1F534} Not Yet / Poor Fit \u2014 Qualify Carefully</div>
+      <table class="datatable"><tr><th style="width:22%;">Signal</th><th>What it looks like</th><th style="width:28%;">Recommended Action</th></tr>${notRows}</table>
+    </div>
+    <div class="fin-box">
+      <div class="fin-head">\u{1F4B0} Financial Qualification</div>
+      <div class="spec-grid">
+        <div class="spec-item"><span class="spec-label">Platform Fee</span><span class="spec-value">$20,000 / year (list)</span></div>
+        <div class="spec-item"><span class="spec-label">Metered Unit</span><span class="spec-value">${q.unit}</span></div>
+      </div>
+      ${tierTableHTML(tierData)}
+      <div class="breakeven-grid">
+        ${breakevenCardHTML("low", q.breakeven.low)}
+        ${breakevenCardHTML("healthy", q.breakeven.healthy)}
+      </div>
+      <div class="rule-thumb"><span class="ic">\u{1F4A1}</span><span><strong>Rule of thumb:</strong> ${q.rule}</span></div>
+    </div>
+  `;
+}
+
+function wireAccordion(item){
+  const btn = item.querySelector(".obj-q");
+  const ans = item.querySelector(".obj-a");
+  btn.addEventListener("click", () => {
+    const isOpen = item.classList.contains("open");
+    if(isOpen){
+      item.classList.remove("open");
+      ans.style.maxHeight = "0px";
+    } else {
+      item.classList.add("open");
+      ans.style.maxHeight = ans.scrollHeight + 60 + "px";
+    }
+  });
+}
+
+function renderOverview(d){
+  const wrap = el("div", "panel active");
+  wrap.innerHTML =
+    '<div class="hero">' +
+      '<p class="eyebrow">' + d.eyebrow + '</p>' +
+      '<h1>' + d.title + '</h1>' +
+      '<p class="tagline">' + d.tagline + '</p>' +
+      '<div class="chips">' +
+        d.chips.map(c => '<span class="chip">' + c + '</span>').join("") +
+        d.chipsSoon.map(c => '<span class="chip soon">' + c + '</span>').join("") +
+      '</div>' +
+      '<div class="resource-row">' +
+        '<a class="resource-btn" href="' + RESOURCES.pricingCalculator + '" target="_blank" rel="noopener"><span class="ic">\u{1F4B0}</span> Stella AI Pricing Calculator</a>' +
+        '<a class="resource-btn" href="' + RESOURCES.calculatorGuide + '" target="_blank" rel="noopener"><span class="ic">\u{1F4CA}</span> ROI Calculators Sales Guide</a>' +
+        '<a class="resource-btn" href="' + RESOURCES.battlecardsNotion + '" target="_blank" rel="noopener"><span class="ic">\u{1F94A}</span> Full Battlecards Database</a>' +
+        '<a class="resource-btn" href="' + RESOURCES.helpCenter + '" target="_blank" rel="noopener"><span class="ic">\u{1F4AC}</span> Help Center</a>' +
+      '</div>' +
+    '</div>' +
+    '<div class="content">' +
+      '<p class="lede">' + d.lede + '</p>' +
+      '<h2 class="section-h">Who Stella (Overall) Is Built For</h2>' +
+      '<table class="datatable"><tr><th>Persona</th><th>Core Pain</th><th>What They Care About</th></tr>' +
+        d.personas.map(p => '<tr><td><strong>' + p[0] + '</strong></td><td>' + p[1] + '</td><td>' + p[2] + '</td></tr>').join("") +
+      '</table>' +
+      '<h2 class="section-h">Stella Pricing Model <span class="accent">&amp; Financial Qualification</span></h2>' +
+      '<div class="fin-box">' +
+        '<div class="spec-grid">' +
+          '<div class="spec-item"><span class="spec-label">Model</span><span class="spec-value">' + PRICING.model + '</span></div>' +
+          '<div class="spec-item"><span class="spec-label">Platform Fee</span><span class="spec-value">' + PRICING.platformFee + '</span></div>' +
+          '<div class="spec-item"><span class="spec-label">Bundle Discount</span><span class="spec-value">' + PRICING.bundleDiscount + '</span></div>' +
+          '<div class="spec-item"><span class="spec-label">Early Adopter Discount</span><span class="spec-value">' + PRICING.earlyAdopterDiscount + '</span></div>' +
+          '<div class="spec-item"><span class="spec-label">Usage Discounting</span><span class="spec-value">' + PRICING.usageDiscount + '</span></div>' +
+          '<div class="spec-item"><span class="spec-label">Usage Rules</span><span class="spec-value">' + PRICING.usageRules + '</span></div>' +
+          '<div class="spec-item" style="grid-column:1 / -1;"><span class="spec-label">Billing</span><span class="spec-value">' + PRICING.billing + '</span></div>' +
+        '</div>' +
+        '<div class="formula-chip"><span>Net Benefit</span><span class="op">=</span><code>Est. Annual Impact</code><span class="op">\u2212</span><code>Annual Stella Cost</code></div>' +
+        '<div class="rule-thumb"><span class="ic">\u{1F4A1}</span><span><strong>Rule of thumb:</strong> ' + PRICING.guidance + '</span></div>' +
+      '</div>' +
+      '<h2 class="section-h">Primary Alternatives \u2014 What Prospects Use Today</h2>' +
+      '<div class="alt-list">' + d.alternatives.map(a => '<span class="alt-pill">' + a + '</span>').join("") + '</div>' +
+      '<h2 class="section-h">Competitive Positioning Matrix</h2>' +
+      '<table class="datatable"><tr><th style="width:16%;">Product</th><th>vs. ServiceTitan</th><th>vs. BuildOps</th></tr>' +
+        d.positioningMatrix.map(r => '<tr><td><strong>' + r[0] + '</strong></td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>').join("") +
+      '</table>' +
+      '<p class="stat-note">' + d.positioningNote + '</p>' +
+      '<h2 class="section-h">Suite-Level Objections <span class="accent">&amp; Pivots</span></h2>' +
+      '<div id="obj-list"></div>' +
+      '<div class="pager"><span></span><button class="next" onclick="go(\'schedule\')">Next: Stella Schedule \u2192</button></div>' +
+    '</div>';
+  const objList = wrap.querySelector("#obj-list");
+  d.objections.forEach((pair) => {
+    const item = el("div", "obj");
+    item.innerHTML =
+      '<button class="obj-q"><span>' + pair[0] + '</span><span class="plus">+</span></button>' +
+      '<div class="obj-a"><div class="obj-a-inner">' + pair[1] + '</div></div>';
+    wireAccordion(item);
+    objList.appendChild(item);
+  });
+  return wrap;
+}
+
+function renderProduct(key, d){
+  const idx = ORDER.indexOf(key);
+  const prevKey = ORDER[idx - 1];
+  const nextKey = ORDER[idx + 1];
+
+  const wrap = el("div", "panel active");
+  wrap.innerHTML =
+    '<div class="hero">' +
+      '<p class="eyebrow">' + d.eyebrow + '</p>' +
+      '<h1>' + d.title + '</h1>' +
+      '<p class="tagline">' + d.tagline + '</p>' +
+      resourceRowHTML(d.resources) +
+    '</div>' +
+    '<div class="content">' +
+      '<h2 class="section-h" style="margin-top:0;">What Is ' + d.title + '?</h2>' +
+      '<p class="lede">' + d.what + '</p>' +
+      statBoxesHTML(d.stats) +
+      (d.statNote ? '<p class="stat-note">' + d.statNote + '</p>' : "") +
+      '<h2 class="section-h">Pain Points It Solves</h2>' +
+      '<ul class="pain-list">' + d.pain.map(p => '<li>' + p + '</li>').join("") + '</ul>' +
+      '<h2 class="section-h">Who It\'s Built For <span class="accent">/</span> Not Built For</h2>' +
+      '<div class="fit-grid">' +
+        '<div class="fit-card"><div class="fit-head ok">\u2713 Built For</div><div class="fit-body ok-bg"><ul>' + d.builtFor.map(t => '<li>' + t + '</li>').join("") + '</ul></div></div>' +
+        '<div class="fit-card"><div class="fit-head no">\u2717 Not Built For</div><div class="fit-body no-bg"><ul>' + d.notBuiltFor.map(t => '<li>' + t + '</li>').join("") + '</ul></div></div>' +
+      '</div>' +
+      '<h2 class="section-h">Pain Points to Focus On <span class="accent">\u2192</span> Stella Solution</h2>' +
+      '<div class="focus-list">' +
+        d.focus.map(f => '<div class="ps-row"><div class="ps-pain">' + f[0] + '</div><div class="ps-arrow">\u2192</div><div class="ps-sol">' + f[1] + '</div></div>').join("") +
+      '</div>' +
+      '<h2 class="section-h">Qualification <span class="accent">\u2014</span> Good Fit vs. Disqualify ' + (d.qualification.draft ? '<span class="draft-badge">Draft</span>' : '') + '</h2>' +
+      (d.qualification.draft ? '<p class="stat-note" style="margin-bottom:10px;">Fit signals below are draft \u2014 reasoned from available positioning docs and AM/CSM commentary, not yet a formal Customer Fit Guidance brief like Schedule and Quote have. Pricing and usage-tier math in the Financial Qualification box is confirmed from the July 2026 Pricing Training.</p>' : '') +
+      qualificationHTML(d.qualification, TIERS[key]) +
+      '<h2 class="section-h">Target Personas ' + (d.personaNote ? '<span class="draft-badge">Draft</span>' : '') + '</h2>' +
+      (d.personaNote ? '<p class="stat-note" style="margin-bottom:10px;">' + d.personaNote + '</p>' : "") +
+      personaTableHTML(d.personas) +
+      '<h2 class="section-h" id="battlecards-anchor">Battlecards <span class="accent">vs. Competitors</span></h2>' +
+      '<div id="bc-list"></div>' +
+      '<div class="pager">' +
+        (prevKey ? '<button onclick="go(\'' + prevKey + '\')">\u2190 ' + DATA[prevKey].title + '</button>' : '<span></span>') +
+        (nextKey ? '<button class="next" onclick="go(\'' + nextKey + '\')">Next: ' + DATA[nextKey].title + ' \u2192</button>' : '<span></span>') +
+      '</div>' +
+    '</div>';
+
+  const bcList = wrap.querySelector("#bc-list");
+  d.battlecards.forEach(bc => {
+    const item = el("div", "obj");
+    const attackHTML = bc.attack ?
+      '<div class="attack-box">' +
+        (bc.attack.killShot ? '<span class="killshot">\u{1F3AF} Kill Shot</span>' : '') +
+        '<div class="topic">' + bc.attack.topic + '</div>' +
+        '<p style="margin-bottom:8px;">' + bc.attack.description + '</p>' +
+        '<p><strong style="color:var(--teal);">Our capability:</strong> ' + bc.attack.ourCapability + '</p>' +
+      '</div>' : "";
+    item.innerHTML =
+      '<button class="obj-q"><span>' + bc.competitor + '</span><span class="plus">+</span></button>' +
+      '<div class="obj-a"><div class="obj-a-inner">' +
+        '<div class="bc-meta"><span><b>Pricing:</b> ' + bc.pricing + '</span></div>' +
+        weaknessChips(bc.weaknesses) +
+        '<div class="bc-block"><span class="bc-label">Overview</span><p>' + bc.overview + '</p></div>' +
+        '<div class="bc-block"><span class="bc-label">Win Condition</span><p>' + bc.winCondition + '</p></div>' +
+        '<div class="bc-block"><span class="bc-label">How We Win</span><p>' + bc.howWeWin + '</p></div>' +
+        attackHTML +
+      '</div></div>';
+    wireAccordion(item);
+    bcList.appendChild(item);
+  });
+  return wrap;
+}
+
+function go(key){
+  renderNav(key);
+  const main = document.getElementById("main");
+  main.innerHTML = "";
+  const d = DATA[key];
+  const panel = d.isOverview ? renderOverview(d) : renderProduct(key, d);
+  main.appendChild(panel);
+  main.scrollTo({top:0, behavior:"instant"});
+  window.scrollTo({top:0, behavior:"instant"});
+}
+
+go("overview");
+</script>
+</body>
+</html>
