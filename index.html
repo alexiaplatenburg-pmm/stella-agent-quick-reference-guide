@@ -425,6 +425,17 @@
     padding:12px 14px;margin:14px 0 0;font-size:13px;color:#6B4A12;line-height:1.5;
   }
   .rule-thumb .ic{font-size:16px;flex-shrink:0;}
+  .breakeven-banner{
+    background:var(--dark-blue);border-radius:8px;padding:14px 18px;margin-top:12px;
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  }
+  .breakeven-banner .pin{font-size:22px;flex-shrink:0;}
+  .breakeven-banner .be-label{
+    font-size:10.5px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;
+    color:var(--light-blue);display:block;margin-bottom:3px;
+  }
+  .breakeven-banner .be-value{font-family:var(--font-head);font-weight:700;font-size:19px;color:var(--white);}
+  .breakeven-banner .be-assump{font-size:12px;color:rgba(255,255,255,0.75);margin-top:4px;line-height:1.4;flex-basis:100%;}
 
   .breakeven-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px;}
   .be-card{border-radius:8px;overflow:hidden;border:1px solid #E1E6E9;background:var(--white);}
@@ -695,11 +706,12 @@ const DATA = {
         ["Jobs aren't scoped/defined before hitting the schedule", "The team is still deciding appointment count, tech count, and duration at scheduling time. Stella needs appointments already planned and defined \u2014 it can't do anything useful with an appointment that has no duration, tech count, or window set.", "Re-engage once job scoping happens consistently upstream of scheduling."],
         ["Primarily a day-of dispatch operation", "The team is mostly reacting same-day \u2014 callouts, urgent rescheduling, last-minute changes. Day-Of Dispatch mode isn't available at GA.", "Be transparent about the limitation. If they also have a near-term confirmation-window need, there may be a partial fit worth exploring. Re-engage when Day-Of Dispatch ships."]
       ],
+      breakevenPoint: { value: "≈ 8 technicians (≈ 8,300 appointments/yr)", assumptions: "$200K revenue/tech, 60% baseline billable time, 4 jobs/tech/day, and the calculator's conservative +3-percentage-point billable-hours lift (not the +20% EA-pilot marketing stat — confirm with PMM which one the live calculator actually uses)" },
       breakeven: {
-        low: { rows: [["Volume","~500 appts/yr"],["Platform Fee","$20,000"],["Usage (500 \u00d7 $15)","$7,500"]], total: "$27,500/yr", verdict: "Unlikely cleared by a +20% billable-hours lift at this volume \u2014 before any bundle/EA discount." },
-        healthy: { rows: [["Volume","300,000 appts/yr"],["Platform Fee","$20,000"],["Usage (blended $1.06/ea)","$317,250"]], total: "$337,250/yr", totalLabel: "Annual Stella Cost", verdict: "Real Marmic example: projected $25M/yr revenue impact vs. $337K cost \u2014 easy yes." }
+        low: { rows: [["Volume","~500 appts/yr (~1 tech)"],["Platform Fee","$20,000"],["Usage (500 × $15)","$7,500"]], total: "$27,500/yr", verdict: "Below the ~8-technician breakeven — recaptured billable hours don't come close to clearing the fee." },
+        healthy: { rows: [["Volume","300,000 appts/yr (1,000 techs)"],["Platform Fee","$20,000"],["Usage (blended $1.06/ea)","$317,250"]], total: "$337,250/yr", totalLabel: "Annual Stella Cost", verdict: "Real Marmic example: projected $25M/yr revenue impact vs. $337K cost — easy yes." }
       },
-      rule: "Run the prospect's technician count and appointment volume through the Highspot calculator before quoting. Negative Net Annual Benefit \u2192 disqualify for now, don't just discount harder."
+      rule: "Appointment count alone doesn't determine fit — technician count and revenue/technician matter just as much. Run the prospect's real numbers through the Highspot calculator before quoting."
     },
     resources: {
       onePager: RESOURCES.onePagers.schedule,
@@ -782,11 +794,12 @@ const DATA = {
         ["Informal deficiency workflow", "A quoting process exists but is inconsistently followed across branches or estimators \u2014 Stella needs a stable process to plug into.", "Work with their CSM to define and stabilize the deficiency documentation workflow first."],
         ["Thin historical data", "Relatively new to ServiceTrade or gaps in deficiency history \u2014 not enough pattern data for Stella to generate reliable drafts yet.", "Set expectations upfront: Stella needs time to build up data before drafts are highly accurate. Frame it as a ramp, not a switch."]
       ],
+      breakevenPoint: { value: "≈ 385 quotes/yr (≈ 32/month)", assumptions: "$400 avg revenue per quote won, 40% baseline win rate, ~10-day current turnaround (→ +6-point win-rate lift), +30% added quoting capacity" },
       breakeven: {
-        low: { rows: [["Volume","~300 quotes/yr"],["Platform Fee","$20,000"],["Usage (300 \u00d7 $20)","$6,000"]], total: "$26,000/yr", verdict: "Needs a provable pull-through lift on just 300 quotes \u2014 the weakest financial case." },
-        healthy: { rows: [["Volume","2,500 quotes/yr"],["Platform Fee","$20,000"],["Usage (blended $14.40/ea)","$36,000"]], total: "$56,000/yr", verdict: "Deck example: easy to justify against a 33%-approval-rate lift on real deficiency backlog." }
+        low: { rows: [["Volume","~300 quotes/yr (~25/mo)"],["Platform Fee","$20,000"],["Usage (300 × $20)","$6,000"]], total: "$26,000/yr", verdict: "Just below the ~385-quote breakeven — weakest financial case at this deal size." },
+        healthy: { rows: [["Volume","2,500 quotes/yr"],["Platform Fee","$20,000"],["Usage (blended $14.40/ea)","$36,000"]], total: "$56,000/yr", verdict: "Well above breakeven — easy to justify against a 33%-approval-rate lift on real backlog." }
       },
-      rule: "Ask discovery first: quotes/month, average revenue per quote won, current win rate. Run the Highspot calculator before quoting \u2014 negative Net Annual Benefit means wait for volume, don't discount harder."
+      rule: "Ask discovery first: quotes/month, average revenue per quote won, current win rate. Below-average deal size pushes the breakeven volume higher — run the Highspot calculator with real numbers before quoting."
     },
     resources: {
       onePager: RESOURCES.onePagers.quote,
@@ -868,11 +881,12 @@ const DATA = {
         ["Bills primarily out of a separate accounting/ERP system", "Job data lives in ServiceTrade but invoicing happens in a disconnected system.", "Not an automatic red flag \u2014 per team guidance, still worth the conversation \u2014 but set expectations that Stella Invoice works from ServiceTrade job data first."],
         ["Expects zero human review", "The business wants invoices to go out with no biller touch at all.", "Reframe: billers shift from building to reviewing, they don't disappear from the workflow."]
       ],
+      breakevenPoint: { value: "≈ 1,800 invoices/yr (≈ 150/month)", assumptions: "$55K avg fully-loaded biller salary, ~1,800 invoices/biller/yr baseline capacity, 3x capacity with Stella, $1,500 avg invoice value, 7% cost of capital. Economics are step-shaped, not smooth — benefit jumps sharply once volume is enough to avoid hiring one additional biller" },
       breakeven: {
-        low: { rows: [["Volume","~500 invoices/yr"],["Platform Fee","$20,000"],["Usage (500 \u00d7 $10)","$5,000"]], total: "$25,000/yr", verdict: "Hard to justify without real biller-headcount savings or leakage recovery behind it." },
-        healthy: { rows: [["Volume","12,000 invoices/yr (ESI)"],["Platform Fee","$20,000"],["Usage (blended $4.07/ea)","$48,800"]], total: "$68,800/yr", verdict: "Real ESI example: 6 billers, ~50-day DSO \u2014 easy to justify against 3x biller capacity." }
+        low: { rows: [["Volume","~500 invoices/yr"],["Platform Fee","$20,000"],["Usage (500 × $10)","$5,000"]], total: "$25,000/yr", verdict: "Below the headcount-avoidance threshold — only small leakage/cash-flow benefits apply, unlikely to clear the fee." },
+        healthy: { rows: [["Volume","12,000 invoices/yr (ESI)"],["Platform Fee","$20,000"],["Usage (blended $4.07/ea)","$48,800"]], total: "$68,800/yr", verdict: "Real ESI example: 6 billers, ~50-day DSO — well above the headcount-avoidance threshold." }
       },
-      rule: "Construction/progressive billing isn't handled yet \u2014 exclude that volume. Run the prospect's real biller headcount and monthly invoice volume through the Highspot calculator before quoting."
+      rule: "Construction/progressive billing isn't handled yet — exclude that volume. Below ~150 invoices/month, avoiding even one biller hire isn't mathematically possible yet — that's the real gating factor, not volume alone."
     },
     resources: {
       onePager: RESOURCES.onePagers.invoiceCollect,
@@ -963,11 +977,12 @@ const DATA = {
         ["Requires deep native accounting-system integration now", "The prospect needs Stella Collect to integrate tightly with their accounting system today.", "Set expectations this may expand over time, but isn't available now \u2014 don't overpromise a timeline."],
         ["Expects zero human oversight", "Wants collections to run fully hands-off with no relationship ownership.", "Reframe: Stella automates outreach; people still own relationships and exceptions."]
       ],
+      breakevenPoint: { value: "≈ 9,600 invoices/yr (≈ 800/month)", assumptions: "$50K avg fully-loaded collector salary, ~15 min manual handling per invoice, $1,500 avg invoice value, 80% labor reduction, 7-day DSO reduction, 7% cost of capital. Higher than Invoice's threshold since Collect's benefit leans more on labor-hours saved than on avoiding a discrete hire" },
       breakeven: {
-        low: { rows: [["Volume","~500 invoices/yr"],["Platform Fee","$20,000"],["Usage (500 \u00d7 $10)","$5,000"]], total: "$25,000/yr", verdict: "Needs a real labor-savings and DSO story behind it \u2014 weak case at this volume." },
-        healthy: { rows: [["Volume","2,000 invoices/yr"],["Platform Fee","$20,000"],["Usage (blended $8.75/ea)","$17,500"]], total: "$37,500/yr", verdict: "Deck's generic example \u2014 justified against labor savings + DSO improvement." }
+        low: { rows: [["Volume","~2,000 invoices/yr"],["Platform Fee","$20,000"],["Usage (blended $8.75/ea)","$17,500"]], total: "$37,500/yr", verdict: "Below the ~9,600-invoice breakeven — the deck's own generic example doesn't actually clear the cost once real labor/DSO benefit is modeled." },
+        healthy: { rows: [["Volume","12,000 invoices/yr"],["Platform Fee","$20,000"],["Usage (blended $4.07/ea)","$48,800"]], total: "$68,800/yr", verdict: "Comfortably above breakeven — labor savings + DSO improvement clear the cost with room to spare." }
       },
-      rule: "Tier pricing for Collect isn't explicitly confirmed (inferred from the deck's worked example \u2014 see note below the table). Run invoice volume, collections headcount/hours, and current DSO through the Highspot calculator before quoting."
+      rule: "Tier pricing for Collect isn't explicitly confirmed (inferred from the deck's worked example — see note below the table). This threshold is higher than it looks at first glance — run real invoice volume, collections headcount/hours, and current DSO through the Highspot calculator before quoting."
     },
     resources: {
       onePager: RESOURCES.onePagers.invoiceCollect,
@@ -1094,7 +1109,15 @@ function qualificationHTML(q, tierData){
         <div class="spec-item"><span class="spec-label">Platform Fee</span><span class="spec-value">$20,000 / year (list)</span></div>
         <div class="spec-item"><span class="spec-label">Metered Unit</span><span class="spec-value">${q.unit}</span></div>
       </div>
-      ${tierTableHTML(tierData)}
+     ${tierTableHTML(tierData)}
+      <div class="breakeven-banner">
+        <span class="pin">📍</span>
+        <div>
+          <span class="be-label">Approximate Breakeven Point</span>
+          <span class="be-value">${q.breakevenPoint.value}</span>
+        </div>
+        <span class="be-assump">Assumptions: ${q.breakevenPoint.assumptions} — this moves with the prospect's real numbers; treat it as a sanity-check anchor, not a hard cutoff. Confirm in the Highspot calculator.</span>
+      </div>
       <div class="breakeven-grid">
         ${breakevenCardHTML("low", q.breakeven.low)}
         ${breakevenCardHTML("healthy", q.breakeven.healthy)}
